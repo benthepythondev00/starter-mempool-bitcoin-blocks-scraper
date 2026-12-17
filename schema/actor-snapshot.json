@@ -1,0 +1,60 @@
+{
+  "actor": {
+    "id": "HrlAtiacAtaIC0IeE",
+    "fullName": "benthepythondev/mempool-bitcoin-blocks-scraper",
+    "title": "Mempool Bitcoin Blocks Scraper - Live Chain Data",
+    "url": "https://apify.com/benthepythondev/mempool-bitcoin-blocks-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 3.75e-05,
+      "DIAMOND": 3.5e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.002,
+      "BRONZE": 0.0018,
+      "SILVER": 0.0017,
+      "GOLD": 0.0016,
+      "PLATINUM": 0.0015,
+      "DIAMOND": 0.0014
+    }
+  },
+  "storeOffer": "from $1.60 / 1,000 results",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 512
+  },
+  "latestBuild": {
+    "buildId": "WonIuBdKu3A0wTV34",
+    "buildNumber": "1.0.2",
+    "finishedAt": "2026-11-22T22:42:49.305Z",
+    "status": "SUCCEEDED"
+  },
+  "sampleRun": {
+    "runId": "zQJxUWsBzDXSLOA25",
+    "datasetId": "WqhfdhJuxYtIjWUoK",
+    "input": {
+      "maxResults": 3
+    },
+    "startedAt": "2026-12-17T09:20:20.471Z",
+    "finishedAt": "2026-12-17T09:20:23.899Z",
+    "status": "SUCCEEDED",
+    "buildId": "WonIuBdKu3A0wTV34",
+    "buildNumber": "1.0.2",
+    "rows": 3
+  },
+  "sourceProbe": {
+    "url": "https://mempool.space/api/v1/blocks",
+    "checkedAt": "2026-12-17",
+    "blocksReturned": 15,
+    "highestHeight": 980534,
+    "lowestHeight": 980520,
+    "firstBlockHash": "00000000000000000001d728cfcd2cef77179c705ce651485666fbfc16348dce"
+  },
+  "verifiedAt": "2026-12-17"
+}

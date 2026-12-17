@@ -1,0 +1,52 @@
+# Mempool Bitcoin Blocks Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the Mempool Bitcoin Blocks Scraper Apify Actor. Exports recent Bitcoin blocks as structured JSON with block_hash, height, version, timestamp, transaction_count, size, weight, previous_block_hash, median_time, difficulty, nonce, bits, source, scraped_at plus derived block_url, block_hash_short, bits_hex, timestamp_iso, median_time_iso, block_time_secs, size_kb, vsize_bytes, weight_pct, tx_per_kb, difficulty_trillions, parent_hash_present and run totals. Live sample run returned 3 rows on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/mempool-bitcoin-blocks-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~mempool-bitcoin-blocks-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price on Free plan: $0.00005 Actor Start per GB of memory (minimum one event) plus $0.002 per result ($2.00 per 1,000 results); Bronze $0.0018; Silver $0.0017; Gold $0.0016 ($1.60 per 1,000 from the Store page); Platinum $0.0015; Diamond $0.0014
+- Limits: maxResults is 1 to 1000 (schema default and prefill 3). The feed at https://mempool.space/api/v1/blocks returned 15 blocks on 2026-12-17, so a single run cannot return more than 15 rows
+- Source: one HTTPS GET to https://mempool.space/api/v1/blocks per run, no login, no key, no proxy, no browser
+- Output: block_hash, height, version, timestamp, transaction_count, size, weight, previous_block_hash, median_time, difficulty, nonce, bits, source, scraped_at
+- Derived fields: block_url, block_hash_short, bits_hex, timestamp_iso, median_time_iso, block_time_secs, size_kb, vsize_bytes, weight_pct, tx_per_kb, difficulty_trillions, parent_hash_present, records_returned, unique_heights, unique_block_hashes, highest_height, lowest_height, height_span, total_transactions, total_size_bytes, total_weight, avg_transactions, avg_size_bytes, max_transactions, min_transactions, avg_weight_pct, latest_timestamp_iso
+- Last verified: 2026-12-17 against live actor HrlAtiacAtaIC0IeE, build 1.0.2 (WonIuBdKu3A0wTV34), live run zQJxUWsBzDXSLOA25
+
+## Files
+
+- python/mempool_blocks_cli.py: Python 3.9+ CLI, zero dependencies
+- node/mempool_blocks_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: three real rows from live run zQJxUWsBzDXSLOA25 on 2026-12-17
+- skills/mempool-bitcoin-blocks-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/: input, dataset, output and actor snapshot JSON
+- docs/starter-research.md: live pricing, adjacent listings, source behavior and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"maxResults": 3}
+
+## Output fields
+
+block_hash, height, version, timestamp, transaction_count, size, weight, previous_block_hash, median_time, difficulty, nonce, bits, source, scraped_at. The starter adds block_url, block_hash_short, bits_hex, timestamp_iso, median_time_iso, block_time_secs, size_kb, vsize_bytes, weight_pct, tx_per_kb, difficulty_trillions, parent_hash_present, records_returned, unique_heights, unique_block_hashes, highest_height, lowest_height, height_span, total_transactions, total_size_bytes, total_weight, avg_transactions, avg_size_bytes, max_transactions, min_transactions, avg_weight_pct and latest_timestamp_iso.
+
+## Example commands
+
+python3 python/mempool_blocks_cli.py --max-results 3 --output blocks.json --csv blocks.csv
+node node/mempool_blocks_cli.mjs --max-results 15 --output blocks.json --csv blocks.csv
+python3 python/mempool_blocks_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + maxResults * $0.002 and requests memory=512. With the default input (3 results) the worst-case cap is $0.00605; maxResults=20 caps at $0.04005; maxResults=1000 caps at $2.00005. Apify charges only for rows actually saved, and the source returns at most 15 blocks per run. Use --dry-run to inspect the request before spending.
+
+## Data rights
+
+The Mempool Open Source Project at https://github.com/mempool/mempool is licensed under the GNU Affero General Public License v3 with a trademark reservation (https://raw.githubusercontent.com/mempool/mempool/master/LICENSE). The public feed at https://mempool.space/api/v1/blocks answered HTTP 200 without a key on 2026-12-17. Keep source, scraped_at and block hashes with reused rows and check current mempool.space terms and trademark policy before redistributing data. The Actor reads the public JSON feed without signing in or bypassing access controls.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/mempool-bitcoin-blocks-scraper. Data source: https://mempool.space/api/v1/blocks and https://github.com/mempool/mempool. Independent MIT-licensed starter, not an official mempool.space or Apify product.

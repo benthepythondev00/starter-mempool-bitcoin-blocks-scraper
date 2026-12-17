@@ -1,0 +1,87 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Result results",
+      "transformation": {
+        "fields": [
+          "block_hash",
+          "height",
+          "version",
+          "timestamp",
+          "transaction_count",
+          "size",
+          "weight",
+          "previous_block_hash",
+          "median_time",
+          "difficulty",
+          "nonce",
+          "bits",
+          "source",
+          "scraped_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "block_hash": {
+            "label": "Block Hash",
+            "format": "text"
+          },
+          "height": {
+            "label": "Height",
+            "format": "number"
+          },
+          "version": {
+            "label": "Version",
+            "format": "text"
+          },
+          "timestamp": {
+            "label": "Timestamp",
+            "format": "date"
+          },
+          "transaction_count": {
+            "label": "Transaction Count",
+            "format": "number"
+          },
+          "size": {
+            "label": "Size",
+            "format": "text"
+          },
+          "weight": {
+            "label": "Weight",
+            "format": "number"
+          },
+          "previous_block_hash": {
+            "label": "Previous Block Hash",
+            "format": "text"
+          },
+          "median_time": {
+            "label": "Median Time",
+            "format": "text"
+          },
+          "difficulty": {
+            "label": "Difficulty",
+            "format": "text"
+          },
+          "nonce": {
+            "label": "Nonce",
+            "format": "text"
+          },
+          "bits": {
+            "label": "Bits",
+            "format": "text"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "scraped_at": {
+            "label": "Scraped At",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}
